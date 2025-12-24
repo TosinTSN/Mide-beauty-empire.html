@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="description" content="MIDE Beauty Empire – Luxury salon, wigs, home services & accessories">
+<meta name="keywords" content="Salon, Wigs, Beauty, Hair, Home Service, Nigeria">
+<meta name="author" content="MIDE Beauty Empire">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MIDE BEAUTY EMPIRE | Luxury Salon & Wig Store</title>
+
+<script src="https://js.paystack.co/v1/inline.js"></script>
+
+<style>
+/* ================= ROOT ================= */
+:root{
+--primary:#c2185b;
+--secondary:#880e4f;
+--dark:#12040b;
+--light:#fff2f7;
+--shadow:0 18px 45px rgba(0,0,0,.18);
+}
+
+/* ================= RESET ================= */
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:"Segoe UI",sans-serif;
+background:var(--light);
+color:#333;
+line-height:1.6;
+}
+
+/* ================= LOADER ================= */
+#loader{
+position:fixed;
+inset:0;
+background:white;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:9999;
+font-size:22px;
+font-weight:700;
+color:var(--primary);
+}
+
+/* ================= HEADER ================= */
+header{
+background:linear-gradient(135deg,var(--primary),var(--secondary));
+color:white;
+padding:80px 20px;
+text-align:center;
+}
+
+/* ================= NAV ================= */
+nav{
+background:var(--dark);
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+nav button{
+background:none;
+border:none;
+color:white;
+padding:16px 22px;
+font-size:15px;
+cursor:pointer;
+transition:.3s;
+}
+nav button:hover,
+nav button.active{
+background:var(--secondary);
+}
+
+/* ================= SECTIONS ================= */
+.section{
+display:none;
+padding:90px 20px;
+max-width:1200px;
+margin:auto;
+animation:fade .4s ease;
+}
+.section.active{display:block}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px)}
+to{opacity:1;transform:translateY(0)}
+}
+
+/* ================= HERO ================= */
+.hero{
+background:linear-gradient(rgba(0,0,0,.65),rgba(0,0,0,.65)),
+url("https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9");
+background-size:cover;
+background-position:center;
+padding:200px 20px;
+border-radius:45px;
+color:white;
+text-align:center;
+}
+
+/* ================= GRID ================= */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:35px;
+margin-top:45px;
+}
+
+/* ================= CARD ================= */
+.card{
+background:white;
+padding:30px;
+border-radius:35px;
+box-shadow:var(--shadow);
+text-align:center;
+}
+.card img{
+width:100%;
+height:230px;
+object-fit:cover;
+border-radius:25px;
+}
+.card h3{color:var(--primary)}
+.card button{
+background:var(--primary);
+color:white;
+border:none;
+padding:15px;
+width:100%;
+border-radius:15px;
+margin-top:10px;
+cursor:pointer;
+}
+
+/* ================= CART ================= */
+.cart-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin:10px 0;
+}
+.cart-item button{
+background:#d32f2f;
+color:white;
+border:none;
+padding:5px 10px;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* ================= FORMS ================= */
+form{
+background:white;
+padding:55px;
+border-radius:40px;
+box-shadow:var(--shadow);
+max-width:750px;
+margin:auto;
+}
+input,textarea,select{
+width:100%;
+padding:15px;
+margin:10px 0;
+border-radius:15px;
+border:1px solid #ccc;
+}
+
+/* ================= BUTTONS ================= */
+.btn{
+border:none;
+padding:16px;
+width:100%;
+border-radius:15px;
+font-size:16px;
+cursor:pointer;
+margin-top:12px;
+}
+.pay{background:#0d47a1;color:white}
+.whatsapp{background:#25D366;color:white}
+
+/* ================= FOOTER ================= */
+footer{
+background:var(--dark);
+color:white;
+padding:80px 20px;
+margin-top:120px;
+text-align:center;
+}
+footer a{color:#ffb6d0;text-decoration:none}
+</style>
+</head>
+
+<body>
+
+<div id="loader">Loading MIDE BEAUTY EMPIRE…</div>
+
+<header>
+<h1>MIDE BEAUTY EMPIRE</h1>
+<p>Luxury Hair • Wigs • Home Services • Accessories</p>
+</header>
+
+<nav>
+<button class="active" onclick="showPage('home',this)">Home</button>
+<button onclick="showPage('about',this)">About</button>
+<button onclick="showPage('services',this)">Services</button>
+<button onclick="showPage('shop',this)">Shop</button>
+<button onclick="showPage('gallery',this)">Gallery</button>
+<button onclick="showPage('booking',this)">Booking</button>
+<button onclick="showPage('cart',this)">Order</button>
+<button onclick="showPage('policies',this)">Policies</button>
+<button onclick="showPage('contact',this)">Contact</button>
+</nav>
+
+<section id="home" class="section active">
+<div class="hero">
+<h1>Where Beauty Meets Excellence</h1>
+<p>Professional salon & luxury wigs for confident women</p>
+</div>
+</section>
+
+<section id="about" class="section">
+<h2>About Us</h2>
+<p>MIDE BEAUTY EMPIRE is a premium beauty brand delivering expert hair services, luxury wigs, accessories and professional home services.</p>
+<h3>Mission</h3><p>To empower confidence through beauty excellence.</p>
+<h3>Vision</h3><p>To become Africa’s trusted beauty empire.</p>
+</section>
+
+<section id="services" class="section">
+<h2>Salon Services</h2>
+<div class="grid">
+<div class="card"><h3>Hair Styling</h3><p>₦10,000</p><button onclick="addItem('Hair Styling',10000)">Add</button></div>
+<div class="card"><h3>Home Service</h3><p>₦15,000</p><button onclick="addItem('Home Service',15000)">Add</button></div>
+<div class="card"><h3>Wig Revamp</h3><p>₦8,000</p><button onclick="addItem('Wig Revamp',8000)">Add</button></div>
+<div class="card"><h3>Bridal Hair</h3><p>₦50,000</p><button onclick="addItem('Bridal Hair',50000)">Add</button></div>
+</div>
+</section>
+
+<section id="shop" class="section">
+<h2>Wigs & Accessories</h2>
+<div class="grid">
+<div class="card">
+<img src="https://images.unsplash.com/photo-1622296089863-eb7fc530daa9">
+<h3>Bone Straight Wig</h3>
+<p>₦35,000</p>
+<button onclick="addItem('Bone Straight Wig',35000)">Add</button>
+</div>
+<div class="card">
+<img src="https://images.unsplash.com/photo-1590159763121-7c9e6d0bedd9">
+<h3>Curly Wig</h3>
+<p>₦30,000</p>
+<button onclick="addItem('Curly Wig',30000)">Add</button>
+</div>
+</div>
+</section>
+
+<section id="gallery" class="section">
+<h2>Our Work</h2>
+<div class="grid">
+<img class="card" src="https://images.unsplash.com/photo-1522337660859-02fbefca4702">
+<img class="card" src="https://images.unsplash.com/photo-1503342217505-b0a15ec3261c">
+</div>
+</section>
+
+<section id="booking" class="section">
+<h2>Book Appointment</h2>
+<form>
+<input placeholder="Full Name">
+<input placeholder="Phone Number">
+<select>
+<option>Hair Styling</option>
+<option>Home Service</option>
+<option>Bridal Hair</option>
+</select>
+<input type="date">
+<button type="button" class="btn whatsapp"
+onclick="window.open('https://wa.me/2348012345678','_blank')">
+Book via WhatsApp
+</button>
+</form>
+</section>
+
+<section id="cart" class="section">
+<h2>Your Order</h2>
+<form>
+<div id="cartItems"></div>
+<input id="name" placeholder="Full Name">
+<input id="email" placeholder="Email">
+<input id="phone" placeholder="Phone">
+<input id="total" placeholder="Total ₦" readonly>
+<button type="button" class="btn pay" onclick="pay()">Pay with Paystack</button>
+<button type="button" class="btn whatsapp" onclick="sendWhatsApp()">WhatsApp Checkout</button>
+</form>
+</section>
+
+<section id="policies" class="section">
+<h2>Business Policies</h2>
+<p><b>Payment:</b> All payments must be completed before service.</p>
+<p><b>Refunds:</b> No refunds after service delivery.</p>
+<p><b>Privacy:</b> Customer data is protected.</p>
+</section>
+
+<section id="contact" class="section">
+<h2>Contact</h2>
+<p>📍 Nigeria</p>
+<p>📞 WhatsApp Available</p>
+<p>📸 Instagram: @midebeautyempire</p>
+</section>
+
+<footer>
+<p>© 2025 MIDE BEAUTY EMPIRE</p>
+</footer>
+
+<script>
+window.onload=()=>document.getElementById("loader").style.display="none";
+
+let cart=JSON.parse(localStorage.getItem("cart"))||[];
+let totalAmount=0;
+
+function showPage(id,btn){
+document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+btn.classList.add('active');
+}
+
+function addItem(name,price){
+cart.push({name,price});
+localStorage.setItem("cart",JSON.stringify(cart));
+renderCart();
+showPage('cart',document.querySelectorAll('nav button')[6]);
+}
+
+function removeItem(i){
+cart.splice(i,1);
+localStorage.setItem("cart",JSON.stringify(cart));
+renderCart();
+}
+
+function renderCart(){
+let html="";
+totalAmount=0;
+cart.forEach((item,i)=>{
+totalAmount+=item.price;
+html+=`<div class="cart-item">${item.name} – ₦${item.price}
+<button onclick="removeItem(${i})">X</button></div>`;
+});
+cartItems.innerHTML=html||"<p>No items added</p>";
+total.value=totalAmount;
+}
+
+renderCart();
+
+function pay(){
+PaystackPop.setup({
+key:'pk_test_xxxxxxxxxxxxxxxxxxxxx',
+email:email.value||"customer@email.com",
+amount:totalAmount*100,
+currency:"NGN",
+ref:"MBE"+Math.floor(Math.random()*1000000000),
+callback:()=>alert("Payment Successful"),
+onClose:()=>alert("Payment Cancelled")
+}).openIframe();
+}
+
+function sendWhatsApp(){
+let msg=`ORDER – MIDE BEAUTY EMPIRE
+Name: ${name.value}
+Phone: ${phone.value}
+Total: ₦${totalAmount}`;
+window.open("https://wa.me/2348012345678?text="+encodeURIComponent(msg));
+}
+</script>
+
+</body>
+</html>
